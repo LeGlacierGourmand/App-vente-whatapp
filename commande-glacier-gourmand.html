@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Le Glacier Gourmand — Commander</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* ===================================================================
+     CONFIGURATION VISUELLE — identité Le Glacier Gourmand
+     =================================================================== */
+  :root{
+    --palm:#2D5016;
+    --palm-deep:#2C4A1E;
+    --ivoire:#F5F0E8;
+    --cappuccino:#C4A882;
+    --cappuccino-soft:#E7DBC6;
+    --ink:#2B2A26;
+    --ink-soft:#6F6A60;
+    --line:#E3DCCF;
+    --wa:#25D366;
+    --wa-deep:#128C7E;
+    --card:#FFFFFF;
+    --shadow:0 10px 30px rgba(44,74,30,.08);
+    --shadow-lift:0 18px 50px rgba(44,74,30,.16);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{background:var(--ivoire);color:var(--ink);font-family:'Jost',system-ui,sans-serif;font-weight:400}
+  body{padding-bottom:120px;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  button{font-family:inherit;cursor:pointer;border:none;background:none}
+
+  .wrap{max-width:540px;margin:0 auto}
+
+  /* ---------- En-tête / profil boutique ---------- */
+  .topband{height:8px;background:linear-gradient(90deg,var(--palm),var(--cappuccino),var(--palm))}
+  .profile{background:var(--card);padding:30px 24px 22px;text-align:center;border-bottom:1px solid var(--line)}
+
+  .emblem{width:96px;height:96px;margin:0 auto 16px;border-radius:50%;
+    background:var(--ivoire);border:2px solid var(--cappuccino);
+    box-shadow:inset 0 0 0 6px #fff, var(--shadow);
+    display:flex;align-items:center;justify-content:center;position:relative}
+  /* Remplacez l'emblème par votre logo : mettez une <img src="logo.png"> ici */
+  .emblem .gg{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:600;
+    color:var(--palm);font-size:46px;line-height:1;letter-spacing:-12px;padding-right:12px}
+
+  .brand{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:30px;color:var(--palm);letter-spacing:.5px}
+  .slogan{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;color:var(--cappuccino);margin-top:2px}
+
+  .badges{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:14px 0 10px}
+  .badge{font-size:11px;letter-spacing:.6px;text-transform:uppercase;font-weight:500;
+    color:var(--palm);background:var(--cappuccino-soft);padding:5px 11px;border-radius:20px}
+
+  .meta{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--ink-soft);font-size:13.5px;margin-top:4px}
+  .meta svg{width:14px;height:14px;fill:var(--cappuccino)}
+  .welcome{color:var(--ink-soft);font-size:13.5px;line-height:1.55;max-width:380px;margin:12px auto 0}
+
+  /* ---------- Onglets catégories ---------- */
+  .tabs{position:sticky;top:0;z-index:30;background:var(--ivoire);
+    display:flex;gap:8px;padding:14px 16px;overflow-x:auto;border-bottom:1px solid var(--line)}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{white-space:nowrap;font-size:13.5px;font-weight:500;color:var(--ink-soft);
+    padding:8px 16px;border-radius:22px;background:#fff;border:1px solid var(--line);transition:.18s}
+  .tab.active{background:var(--palm);color:#fff;border-color:var(--palm)}
+
+  /* ---------- Sections produits ---------- */
+  .section{padding:22px 16px 4px}
+  .section h2{font-family:'Cormorant Garamond',serif;font-size:23px;font-weight:600;color:var(--palm);
+    display:flex;align-items:center;gap:10px}
+  .section h2::after{content:"";flex:1;height:1px;background:var(--line)}
+  .section .sub{font-size:12.5px;color:var(--ink-soft);margin-top:2px;margin-bottom:14px}
+
+  .grid{display:flex;flex-direction:column;gap:12px}
+
+  .card{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+  .scoop{flex:none;width:64px;height:64px;border-radius:50%;position:relative;
+    box-shadow:inset 0 -6px 12px rgba(0,0,0,.12), 0 4px 10px rgba(0,0,0,.10)}
+  .scoop::after{content:"";position:absolute;top:11px;left:13px;width:18px;height:12px;
+    border-radius:50%;background:rgba(255,255,255,.45);filter:blur(1px)}
+  .card-body{flex:1;min-width:0}
+  .card-name{font-weight:500;font-size:15.5px;color:var(--ink)}
+  .card-desc{font-size:12.5px;color:var(--ink-soft);line-height:1.4;margin-top:2px}
+  .card-foot{display:flex;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap}
+  .price{font-weight:600;color:var(--palm);font-size:15px;margin-left:auto}
+
+  select.fmt{font-family:inherit;font-size:13px;color:var(--ink);background:var(--ivoire);
+    border:1px solid var(--line);border-radius:10px;padding:7px 9px;max-width:150px}
+
+  .add{width:38px;height:38px;border-radius:12px;background:var(--palm);color:#fff;
+    font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;flex:none;transition:.15s}
+  .add:active{transform:scale(.9)}
+
+  .qtybox{display:flex;align-items:center;gap:0;background:var(--palm);border-radius:12px;overflow:hidden}
+  .qtybox button{width:34px;height:38px;color:#fff;font-size:20px;line-height:1}
+  .qtybox span{min-width:26px;text-align:center;color:#fff;font-weight:600;font-size:14px}
+
+  /* ---------- Barre panier flottante ---------- */
+  .cartbar{position:fixed;left:0;right:0;bottom:0;z-index:50;padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+  .cartbar-inner{max-width:540px;margin:0 auto;background:var(--wa);color:#fff;border-radius:16px;
+    display:flex;align-items:center;gap:12px;padding:13px 18px;box-shadow:var(--shadow-lift);
+    cursor:pointer;transition:.2s;transform:translateY(140%);opacity:0}
+  .cartbar-inner.show{transform:translateY(0);opacity:1}
+  .cartbar .count{background:rgba(255,255,255,.25);border-radius:20px;padding:3px 10px;font-weight:600;font-size:13px}
+  .cartbar .label{font-weight:500;font-size:15px}
+  .cartbar .ttl{margin-left:auto;font-weight:600;font-size:16px}
+
+  /* ---------- Feuille panier (modal) ---------- */
+  .scrim{position:fixed;inset:0;background:rgba(43,42,38,.45);z-index:60;opacity:0;pointer-events:none;transition:.25s}
+  .scrim.open{opacity:1;pointer-events:auto}
+  .sheet{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--ivoire);
+    border-radius:24px 24px 0 0;max-width:540px;margin:0 auto;max-height:92vh;display:flex;flex-direction:column;
+    transform:translateY(100%);transition:.3s cubic-bezier(.3,.8,.3,1)}
+  .sheet.open{transform:translateY(0)}
+  .sheet-head{padding:18px 20px 10px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+  .sheet-head h3{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--palm)}
+  .sheet-head .close{margin-left:auto;width:34px;height:34px;border-radius:50%;background:#fff;
+    border:1px solid var(--line);font-size:18px;color:var(--ink-soft)}
+  .sheet-body{overflow-y:auto;padding:8px 20px;flex:1;-webkit-overflow-scrolling:touch}
+
+  .line{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}
+  .line .dot{width:30px;height:30px;border-radius:50%;flex:none;box-shadow:inset 0 -3px 6px rgba(0,0,0,.12)}
+  .line .info{flex:1;min-width:0}
+  .line .ln{font-weight:500;font-size:14.5px}
+  .line .lf{font-size:12px;color:var(--ink-soft)}
+  .line .lp{font-weight:600;color:var(--palm);font-size:14px;white-space:nowrap}
+  .mini{display:flex;align-items:center;gap:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .mini button{width:28px;height:30px;font-size:17px;color:var(--palm)}
+  .mini span{min-width:22px;text-align:center;font-weight:600;font-size:13px}
+
+  .empty{text-align:center;color:var(--ink-soft);padding:40px 10px;font-size:14px}
+
+  .field{margin-top:14px}
+  .field label{display:block;font-size:12px;font-weight:500;letter-spacing:.4px;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+  .field input,.field textarea{width:100%;font-family:inherit;font-size:15px;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .field textarea{resize:vertical;min-height:54px}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--cappuccino)}
+
+  .service{display:flex;gap:10px;margin-top:6px}
+  .service button{flex:1;padding:13px;border-radius:12px;border:1.5px solid var(--line);background:#fff;
+    font-weight:500;font-size:14px;color:var(--ink-soft);transition:.15s}
+  .service button.on{border-color:var(--palm);background:var(--palm);color:#fff}
+
+  .sheet-foot{padding:14px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--ivoire)}
+  .totalrow{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+  .totalrow .t1{font-size:14px;color:var(--ink-soft)}
+  .totalrow .t2{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--palm)}
+  .send{width:100%;background:var(--wa);color:#fff;font-size:16px;font-weight:600;
+    padding:16px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:10px;transition:.15s}
+  .send:active{transform:scale(.99);background:var(--wa-deep)}
+  .send:disabled{background:#cfcabf;color:#fff}
+  .send svg{width:21px;height:21px;fill:#fff}
+
+  .foot{text-align:center;color:var(--ink-soft);font-size:11.5px;padding:24px 20px;line-height:1.6}
+  .foot a{color:var(--palm);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="topband"></div>
+
+<div class="wrap">
+  <!-- ===== Profil boutique ===== -->
+  <header class="profile">
+    <div class="emblem"><span class="gg">GG</span></div>
+    <div class="brand">Le Glacier Gourmand</div>
+    <div class="slogan">Des créations uniques pour un plaisir raffiné.</div>
+    <div class="badges">
+      <span class="badge">100% Vegan</span>
+      <span class="badge">Sans gluten</span>
+      <span class="badge">Halal</span>
+    </div>
+    <div class="meta">
+      <svg viewBox="0 0 24 24"><path d="M12 2C8.1 2 5 5.1 5 9c0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+      Mahogany's Mall, Beau Plan
+    </div>
+    <p class="welcome">Glaces artisanales élaborées avec le terroir mauricien. Choisissez vos parfums, votre commande nous parvient directement sur WhatsApp.</p>
+  </header>
+
+  <!-- ===== Onglets ===== -->
+  <nav class="tabs" id="tabs"></nav>
+
+  <!-- ===== Catalogue (généré) ===== -->
+  <main id="catalogue"></main>
+
+  <div class="foot">
+    Le Glacier Gourmand — Mahogany's Mall, Beau Plan<br>
+    info@leglaciergourmand.mu · +230 5430 7982
+  </div>
+</div>
+
+<!-- ===== Barre panier ===== -->
+<div class="cartbar">
+  <div class="cartbar-inner" id="cartbar" onclick="openSheet()">
+    <span class="count" id="cbCount">0</span>
+    <span class="label">Voir ma commande</span>
+    <span class="ttl" id="cbTotal">Rs 0</span>
+  </div>
+</div>
+
+<!-- ===== Feuille panier ===== -->
+<div class="scrim" id="scrim" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet">
+  <div class="sheet-head">
+    <h3>Ma commande</h3>
+    <button class="close" onclick="closeSheet()">✕</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+  <div class="sheet-foot">
+    <div class="totalrow">
+      <span class="t1">Total</span>
+      <span class="t2" id="sheetTotal">Rs 0</span>
+    </div>
+    <button class="send" id="sendBtn" onclick="sendOrder()">
+      <svg viewBox="0 0 24 24"><path d="M.06 24l1.7-6.2A11.86 11.86 0 0 1 .15 11.9C.15 5.34 5.49 0 12.05 0a11.8 11.8 0 0 1 8.4 3.49 11.8 11.8 0 0 1 3.48 8.41c0 6.56-5.34 11.9-11.9 11.9a11.9 11.9 0 0 1-5.7-1.45L.06 24zM6.6 20.2l.36.21a9.86 9.86 0 0 0 5.03 1.38h.01c5.45 0 9.9-4.43 9.9-9.89a9.82 9.82 0 0 0-2.9-7 9.82 9.82 0 0 0-6.99-2.9c-5.46 0-9.9 4.44-9.9 9.9a9.86 9.86 0 0 0 1.51 5.26l.24.38-1 3.67 3.74-.99zm11.32-5.7c-.07-.12-.27-.2-.56-.35-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.96-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.07 4.49.71.3 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.42.25-.7.25-1.29.18-1.42z"/></svg>
+      <span id="sendLabel">Commander sur WhatsApp</span>
+    </button>
+  </div>
+</div>
+
+<script>
+/* ===================================================================
+   1) CONFIGURATION — à adapter
+   =================================================================== */
+const CONFIG = {
+  /* Numéro WhatsApp au format international, sans + ni espaces.
+     +230 5430 7982  ->  "23054307982"  (à confirmer)  */
+  phone: "23054307982",
+  pickupAddress: "Mahogany's Mall, Beau Plan",
+  currency: "Rs"
+};
+
+/* ===================================================================
+   2) CATALOGUE — modifiez librement parfums, formats et prix
+   =================================================================== */
+/* Formats glaces : prix dérivés de votre tarif (boule 190 Rs / 100g ;
+   pot 500g = 725 Rs ; pot 1kg = 1450 Rs). Ajustez si besoin. */
+var FORMATS = [
+  { id:"boule",  label:"1 boule",   price:190  },
+  { id:"pot500", label:"Pot 500 g", price:725  },
+  { id:"pot1k",  label:"Pot 1 kg",  price:1450 }
+];
+
+var CATEGORIES = [
+  {
+    id:"glaces", name:"Glaces", sub:"Choisissez le parfum, puis le format.",
+    type:"format",
+    items:[
+      { name:"Pistache",                  color:"#A8C66C", desc:"Pâte de pistache pure" },
+      { name:"Noisette",                  color:"#B08968", desc:"Noisettes torréfiées" },
+      { name:"Gianduja",                  color:"#6F4E37", desc:"Chocolat & noisette" },
+      { name:"Chocolat Noir",             color:"#3E2723", desc:"Cacao intense" },
+      { name:"Peanut Caramel Mou",        color:"#C68E17", desc:"Cacahuète & caramel" },
+      { name:"Vanille",                   color:"#EBD9A0", desc:"Gousse de vanille" },
+      { name:"Mangue Vanille",            color:"#F5B041", desc:"Mangue mauricienne" },
+      { name:"Avocat Passion Gingembre",  color:"#7CB342", desc:"Frais & relevé" },
+      { name:"Pitaya Passion",            color:"#E0608E", desc:"Fruit du dragon" },
+      { name:"Banane",                    color:"#F4D03F", desc:"Banane péi" },
+      { name:"Café Espresso",             color:"#4E342E", desc:"Espresso corsé" },
+      { name:"Tamarind Coco Vanille",     color:"#D7B377", desc:"Tamarin & coco" }
+    ]
+  },
+  /* ⚠️ Milkshakes & Crêpes : exemples à compléter (noms + prix réels) */
+  {
+    id:"milkshakes", name:"Milkshakes", sub:"À personnaliser selon votre carte.",
+    type:"single",
+    items:[
+      { name:"Milkshake Vanille",  color:"#EBD9A0", desc:"À confirmer", price:250 },
+      { name:"Milkshake Chocolat", color:"#3E2723", desc:"À confirmer", price:250 },
+      { name:"Milkshake Mangue",   color:"#F5B041", desc:"À confirmer", price:280 }
+    ]
+  },
+  {
+    id:"crepes", name:"Crêpes & Gaufres", sub:"À personnaliser selon votre carte.",
+    type:"single",
+    items:[
+      { name:"Crêpe Chocolat",        color:"#C4A882", desc:"À confirmer", price:200 },
+      { name:"Gaufre Caramel",        color:"#C68E17", desc:"À confirmer", price:220 }
+    ]
+  }
+];
+
+/* ===================================================================
+   3) ÉTAT (panier en mémoire)
+   =================================================================== */
+var cart = [];          // { key, name, color, fmtLabel, price, qty }
+var service = "retrait"; // "retrait" | "livraison"
+
+function money(n){ return CONFIG.currency + " " + Math.round(n).toLocaleString("fr-FR"); }
+function keyOf(name, fmt){ return name + "|" + (fmt||""); }
+
+/* ===================================================================
+   4) RENDU CATALOGUE
+   =================================================================== */
+function buildCatalogue(){
+  var tabs = document.getElementById("tabs");
+  var cat = document.getElementById("catalogue");
+  var i, c;
+  for(i=0;i<CATEGORIES.length;i++){
+    c = CATEGORIES[i];
+    var t = document.createElement("button");
+    t.className = "tab" + (i===0?" active":"");
+    t.textContent = c.name;
+    t.setAttribute("data-go", c.id);
+    t.onclick = (function(id){ return function(){ scrollToCat(id); }; })(c.id);
+    tabs.appendChild(t);
+
+    var sec = document.createElement("section");
+    sec.className = "section";
+    sec.id = "sec-" + c.id;
+    sec.innerHTML = '<h2>'+c.name+'</h2><div class="sub">'+c.sub+'</div>';
+    var grid = document.createElement("div");
+    grid.className = "grid";
+
+    for(var j=0;j<c.items.length;j++){
+      grid.appendChild(renderCard(c, c.items[j]));
+    }
+    sec.appendChild(grid);
+    cat.appendChild(sec);
+  }
+  syncCard();
+}
+
+function renderCard(cat, item){
+  var card = document.createElement("div");
+  card.className = "card";
+
+  var scoop = document.createElement("div");
+  scoop.className = "scoop";
+  scoop.style.background = "radial-gradient(circle at 35% 30%, "+lighten(item.color)+", "+item.color+")";
+
+  var body = document.createElement("div");
+  body.className = "card-body";
+  body.innerHTML = '<div class="card-name">'+item.name+'</div><div class="card-desc">'+(item.desc||"")+'</div>';
+
+  var foot = document.createElement("div");
+  foot.className = "card-foot";
+
+  if(cat.type === "format"){
+    var sel = document.createElement("select");
+    sel.className = "fmt";
+    for(var k=0;k<FORMATS.length;k++){
+      var o = document.createElement("option");
+      o.value = FORMATS[k].id;
+      o.textContent = FORMATS[k].label + " — " + money(FORMATS[k].price);
+      sel.appendChild(o);
+    }
+    var addBtn = document.createElement("button");
+    addBtn.className = "add"; addBtn.textContent = "+";
+    addBtn.onclick = function(){
+      var f = formatById(sel.value);
+      addItem(item.name, item.color, f.label, f.price);
+    };
+    foot.appendChild(sel);
+    foot.appendChild(addBtn);
+  } else {
+    var price = document.createElement("span");
+    price.className = "price"; price.textContent = money(item.price);
+    var ctrl = document.createElement("div");
+    ctrl.setAttribute("data-ctrl", keyOf(item.name, ""));
+    ctrl.appendChild(makeAdd(item));
+    foot.appendChild(price);
+    foot.appendChild(ctrl);
+  }
+
+  card.appendChild(scoop);
+  card.appendChild(body);
+  body.appendChild(foot);
+  return card;
+}
+
+function makeAdd(item){
+  var b = document.createElement("button");
+  b.className = "add"; b.textContent = "+";
+  b.onclick = function(){ addItem(item.name, item.color, "", item.price); };
+  return b;
+}
+
+function formatById(id){ for(var i=0;i<FORMATS.length;i++){ if(FORMATS[i].id===id) return FORMATS[i]; } return FORMATS[0]; }
+function lighten(hex){
+  var c = hex.replace("#",""); var r=parseInt(c.substr(0,2),16),g=parseInt(c.substr(2,2),16),b=parseInt(c.substr(4,2),16);
+  r=Math.min(255,r+55);g=Math.min(255,g+55);b=Math.min(255,b+55);
+  return "rgb("+r+","+g+","+b+")";
+}
+
+/* ===================================================================
+   5) PANIER
+   =================================================================== */
+function addItem(name, color, fmtLabel, price){
+  var key = keyOf(name, fmtLabel);
+  var found = null;
+  for(var i=0;i<cart.length;i++){ if(cart[i].key===key){ found=cart[i]; break; } }
+  if(found){ found.qty++; }
+  else { cart.push({ key:key, name:name, color:color, fmtLabel:fmtLabel, price:price, qty:1 }); }
+  renderCart(); syncCard();
+}
+function changeQty(key, d){
+  for(var i=0;i<cart.length;i++){
+    if(cart[i].key===key){
+      cart[i].qty += d;
+      if(cart[i].qty<=0){ cart.splice(i,1); }
+      break;
+    }
+  }
+  renderCart(); syncCard();
+}
+function cartCount(){ var n=0; for(var i=0;i<cart.length;i++){ n+=cart[i].qty; } return n; }
+function cartTotal(){ var t=0; for(var i=0;i<cart.length;i++){ t+=cart[i].qty*cart[i].price; } return t; }
+
+function renderCart(){
+  var n = cartCount(), tot = cartTotal();
+  document.getElementById("cbCount").textContent = n;
+  document.getElementById("cbTotal").textContent = money(tot);
+  document.getElementById("sheetTotal").textContent = money(tot);
+  document.getElementById("cartbar").className = "cartbar-inner" + (n>0?" show":"");
+
+  var body = document.getElementById("sheetBody");
+  if(cart.length===0){
+    body.innerHTML = '<div class="empty">Votre commande est vide.<br>Ajoutez vos parfums préférés 🍦</div>';
+    document.getElementById("sendBtn").disabled = true;
+    return;
+  }
+  document.getElementById("sendBtn").disabled = false;
+
+  var html = "";
+  for(var i=0;i<cart.length;i++){
+    var it = cart[i];
+    html += '<div class="line">'+
+      '<span class="dot" style="background:'+it.color+'"></span>'+
+      '<div class="info"><div class="ln">'+it.name+'</div>'+
+        (it.fmtLabel?'<div class="lf">'+it.fmtLabel+'</div>':'')+'</div>'+
+      '<div class="mini">'+
+        '<button onclick="changeQty(\''+it.key.replace(/'/g,"\\'")+'\',-1)">−</button>'+
+        '<span>'+it.qty+'</span>'+
+        '<button onclick="changeQty(\''+it.key.replace(/'/g,"\\'")+'\',1)">+</button>'+
+      '</div>'+
+      '<div class="lp">'+money(it.qty*it.price)+'</div>'+
+    '</div>';
+  }
+
+  /* champs commande */
+  html += '<div class="field"><label>Service</label><div class="service">'+
+    '<button id="svcR" class="'+(service==="retrait"?"on":"")+'" onclick="setService(\'retrait\')">Retrait en boutique</button>'+
+    '<button id="svcL" class="'+(service==="livraison"?"on":"")+'" onclick="setService(\'livraison\')">Livraison</button>'+
+    '</div></div>';
+  html += '<div class="field" id="addrField" style="display:'+(service==="livraison"?"block":"none")+'">'+
+    '<label>Adresse de livraison</label><textarea id="fAddr" placeholder="Adresse complète…"></textarea></div>';
+  html += '<div class="field"><label>Votre nom</label><input id="fName" type="text" placeholder="Nom et prénom"></div>';
+  html += '<div class="field"><label>Note (optionnel)</label><textarea id="fNote" placeholder="Allergies, heure de retrait souhaitée…"></textarea></div>';
+
+  body.innerHTML = html;
+}
+
+function setService(s){
+  service = s;
+  document.getElementById("svcR").className = (s==="retrait"?"on":"");
+  document.getElementById("svcL").className = (s==="livraison"?"on":"");
+  document.getElementById("addrField").style.display = (s==="livraison"?"block":"none");
+}
+
+/* met à jour les boutons +/- des cartes "single" */
+function syncCard(){
+  var ctrls = document.querySelectorAll("[data-ctrl]");
+  for(var i=0;i<ctrls.length;i++){
+    var key = ctrls[i].getAttribute("data-ctrl");
+    var qty = 0;
+    for(var j=0;j<cart.length;j++){ if(cart[j].key===key){ qty=cart[j].qty; break; } }
+    if(qty>0){
+      ctrls[i].innerHTML = '<div class="qtybox">'+
+        '<button onclick="changeQty(\''+key.replace(/'/g,"\\'")+'\',-1)">−</button>'+
+        '<span>'+qty+'</span>'+
+        '<button onclick="changeQty(\''+key.replace(/'/g,"\\'")+'\',1)">+</button></div>';
+    } else {
+      ctrls[i].innerHTML = "";
+      var name = key.split("|")[0];
+      var item = findSingle(name);
+      if(item) ctrls[i].appendChild(makeAdd(item));
+    }
+  }
+}
+function findSingle(name){
+  for(var i=0;i<CATEGORIES.length;i++){
+    if(CATEGORIES[i].type!=="single") continue;
+    for(var j=0;j<CATEGORIES[i].items.length;j++){ if(CATEGORIES[i].items[j].name===name) return CATEGORIES[i].items[j]; }
+  }
+  return null;
+}
+
+/* ===================================================================
+   6) NAVIGATION / FEUILLE
+   =================================================================== */
+function scrollToCat(id){
+  var el = document.getElementById("sec-"+id);
+  if(el) window.scrollTo({ top: el.offsetTop-70, behavior:"smooth" });
+}
+function openSheet(){
+  if(cartCount()===0) return;
+  document.getElementById("scrim").classList.add("open");
+  document.getElementById("sheet").classList.add("open");
+}
+function closeSheet(){
+  document.getElementById("scrim").classList.remove("open");
+  document.getElementById("sheet").classList.remove("open");
+}
+
+/* onglet actif au défilement */
+window.addEventListener("scroll", function(){
+  var tabs = document.querySelectorAll(".tab");
+  var best=null, bestTop=-99999;
+  for(var i=0;i<CATEGORIES.length;i++){
+    var el = document.getElementById("sec-"+CATEGORIES[i].id);
+    if(!el) continue;
+    var top = el.getBoundingClientRect().top;
+    if(top<120 && top>bestTop){ bestTop=top; best=CATEGORIES[i].id; }
+  }
+  for(var k=0;k<tabs.length;k++){
+    tabs[k].className = "tab" + (tabs[k].getAttribute("data-go")===best?" active":"");
+  }
+});
+
+/* ===================================================================
+   7) ENVOI WHATSAPP
+   =================================================================== */
+function sendOrder(){
+  if(cart.length===0) return;
+  var name = (document.getElementById("fName")||{}).value || "";
+  var note = (document.getElementById("fNote")||{}).value || "";
+  var addr = (document.getElementById("fAddr")||{}).value || "";
+  var ref = "#" + Math.floor(100 + Math.random()*900);
+
+  var lines = [];
+  lines.push("*Nouvelle commande " + ref + "*");
+  lines.push("Le Glacier Gourmand");
+  lines.push("");
+  lines.push("*Articles :*");
+  for(var i=0;i<cart.length;i++){
+    var it = cart[i];
+    var label = it.qty + "x " + it.name + (it.fmtLabel ? " ("+it.fmtLabel+")" : "");
+    lines.push("• " + label + " — " + money(it.qty*it.price));
+  }
+  lines.push("");
+  if(service==="livraison"){
+    lines.push("*Service :* Livraison");
+    if(addr) lines.push("Adresse : " + addr);
+  } else {
+    lines.push("*Service :* Retrait — " + CONFIG.pickupAddress);
+  }
+  lines.push("");
+  lines.push("*Total : " + money(cartTotal()) + "*");
+  if(name) lines.push("");
+  if(name) lines.push("Client : " + name);
+  if(note) lines.push("Note : " + note);
+
+  var url = "https://wa.me/" + CONFIG.phone + "?text=" + encodeURIComponent(lines.join("\n"));
+  window.open(url, "_blank");
+}
+
+/* init — charge le catalogue depuis le backoffice si disponible */
+(function(){
+  try{
+    var s=localStorage.getItem("lgg_catalog");
+    if(s){ var d=JSON.parse(s); if(d&&d.FORMATS&&d.CATEGORIES){ FORMATS=d.FORMATS; CATEGORIES=d.CATEGORIES; } }
+  }catch(e){}
+})();
+buildCatalogue();
+renderCart();
+</script>
+</body>
+</html>
